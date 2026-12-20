@@ -7,16 +7,18 @@ nav_order: 1
 
 # Conditional Messages
 
-A [static message](/docs/client/static-messages) in Airport Conditions or NOTAMs can be included in the ATIS only while certain things are true, instead of being switched on and off by hand. There are two kinds of condition, and a message can use both:
+A [static message](/docs/client/static-messages) in Airport Conditions or NOTAMs can be included in the ATIS only while certain things are true, instead of being switched on and off by hand. The condition is one piece of text that can test which VATSIM controllers are online, the time of day in Zulu, the METAR and the runways of the selected preset, and mix them with `AND`, `OR`, `NOT` and parentheses:
 
-* **Controllers online**: include the message only while specific VATSIM controllers are online or offline, such as `LAX_GND AND NOT LAX_DEL`. The same box can also limit a message to certain hours in Zulu, such as `2200z-0600z`.
+* **Controllers online**: include the message only while specific VATSIM controllers are online or offline, such as `LAX_GND AND NOT LAX_DEL`.
+* **Time of day**: limit a message to certain hours in Zulu, such as `2200z-0600z`.
 * **Weather**: include the message only when the METAR meets a condition you write, such as `ceiling < 200ft`.
+* **Runways in use**: include the message only while a runway of the selected preset is in use, such as `dep:07L`.
 
-Typical uses are a frequency NOTAM that depends on whether Delivery is staffed, and a *Low Visibility Procedures in operation* airport condition that follows the weather.
+Typical uses are a frequency NOTAM that depends on whether Delivery is staffed, a *Low Visibility Procedures in operation* airport condition that follows the weather, and a *crossing runways in use* message that follows the preset's runways.
 
-Conditions are set in the message editor, which opens when you add a message with **New** or change one with **Edit** in the Airport Conditions or NOTAMs dialog. A message with no conditions is always included. A message whose checkbox is not selected is never included, whatever its conditions say.
+Conditions are set in the message editor, which opens when you add a message with **New** or change one with **Edit** in the Airport Conditions or NOTAMs dialog. A message with no condition is always included. A message whose checkbox is not selected is never included, whatever its condition says.
 
-When both kinds of condition are set, **both** must be met for the message to be included.
+Parts of a condition are combined with `AND`, `OR` and `NOT` as described in the sections below, and `AND` is evaluated before `OR`.
 
 The Airport Conditions and NOTAMs lists show each message's conditions under its text, in smaller italic type, so you can see which messages are conditional without opening them. Messages without a condition show only their text.
 
@@ -28,7 +30,7 @@ A checked message that has a condition is included in the ATIS only while its co
 
 ![Include when a controller is online](/assets/images/StaticDefinitionEditorDialog_OnlineCondition.png)
 
-Type a condition in the **Controllers** box. The message is included while the condition is met. A message with an empty Controllers box is not affected by which controllers are online.
+Type the condition in the **Condition** box. The message is included while the condition is met. A message with an empty Condition box is not affected by which controllers are online.
 
 The simplest condition is a callsign, such as `LAX_DEL`, which is met while that controller is online. Join callsigns with `AND` and `OR`, negate one with `NOT`, and group them with parentheses:
 
@@ -81,7 +83,9 @@ As you type, vATIS suggests `AND`, `OR` and `NOT` where they can go: `NOT` where
 {: .note-title }
 > Note
 >
-> Earlier versions had an **Include** drop-down with *Always*, *When online* and *When offline*. Existing messages are converted when the profile loads: *When online* with a list of callsigns becomes the same callsigns joined with `OR`, and *When offline* becomes `NOT` in front of them, for example `NOT (LAX_DEL OR LAX_GND)`. Messages that were *Always* have an empty Controllers box.
+> Earlier versions had an **Include** drop-down with *Always*, *When online* and *When offline*. Existing messages are converted when the profile loads: *When online* with a list of callsigns becomes the same callsigns joined with `OR`, and *When offline* becomes `NOT` in front of them, for example `NOT (LAX_DEL OR LAX_GND)`. Messages that were *Always* have an empty Condition box.
+>
+> Profiles from before controller, weather and runway conditions were combined have separate conditions for each, and they are merged into the one Condition box when the profile loads.
 
 ### Example: Frequencies that depend on who is staffed
 Some airports give different instructions depending on which positions are staffed. These NOTAMs are set on the same station, and in each group only one is included at a time. The wording is only an example:
@@ -104,7 +108,7 @@ vATIS reads the list of online controllers from the [VATSIM data feed](https://v
 
 ![Weather condition](/assets/images/StaticDefinitionEditorDialog_WeatherRules.png)
 
-Type a condition in the **Weather** box. The message is included while the METAR meets the condition. A message with an empty Weather box is not affected by the weather.
+Type the condition in the **Condition** box. The message is included while the METAR meets the condition. A message with an empty Condition box is not affected by the weather.
 
 A condition is made of comparisons, such as `ceiling < 200ft`, joined with `AND` and `OR`, negated with `NOT`, and grouped with parentheses:
 
@@ -228,6 +232,21 @@ Each row shows a different part of the condition language.
 | ILS APPROACHES IN USE | `NOT cavok` | `NOT` in front of a condition: the opposite of the row above |
 | NO WINDSHEAR OR CUMULONIMBUS REPORTED | `NOT (windshear OR cloudtype INCLUDES CB)` | `NOT` in front of a group in parentheses |
 | LOW VISIBILITY PROCEDURES IN OPERATION | `ceiling < 200ft AND (rvr < 550m OR visibility < 100m)` | Parentheses to group `OR` before `AND` |
+
+## Runways
+
+A condition can test the runways the selected preset uses, which you set on the [Presets](/docs/client/atis-configuration/presets) tab. Write `dep:` in front of a departure runway, `arr:` in front of an arrival runway, or `rwy:` for either:
+
+| Condition | Met |
+|-|-|
+| `dep:07L` | While 07L is one of the preset's departure runways |
+| `arr:25*` | While an arrival runway is 25L, 25R and so on |
+| `rwy:07` | While 07 is an arrival or a departure runway |
+| `EPKK_E_APP AND dep:07` | While E_APP is online and 07 is a departure runway |
+
+The runway name is matched against the preset's lists exactly, ignoring case, so `dep:07` is met by a preset that lists `07` and not by one that lists `07L`. Use `*` as a wildcard for any run of characters, as with callsigns. Runways written one after another mean *any of them*, as with callsigns, so `dep:07L dep:25L` is the same as `dep:07L OR dep:25L`.
+
+As you type `dep:`, `arr:` or `rwy:`, vATIS suggests the runway names the station's presets list. A preset with no runways set never meets a runway condition, so `dep:07L` is not met and `NOT dep:07L` is.
 
 ## Notification When a Message Changes
 
