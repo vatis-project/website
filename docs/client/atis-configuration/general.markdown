@@ -116,3 +116,34 @@ A recorded voice ATIS can be disconnected automatically if it is not recorded so
 * **Recorded voice ATIS only**: This has no effect on stations that use text-to-speech or a voice pack.
 * **Notification**: vATIS shows a notification when it disconnects the station.
 * **Removing the option**: Delete the `disconnectIfUnrecorded` property, or set it to `false`.
+
+## Link Departure and Arrival ATIS Letters
+
+When an airport has both a Departure and an Arrival ATIS, you can keep the two letters a fixed number of letters apart, so changing one also changes the other. This is not exposed in the vATIS user interface, so it must be set by editing the Profile file manually.
+
+1. Close vATIS (or at least close the Profile).
+2. Open the Profile's JSON file in a text editor. Profiles are stored in the `Profiles` folder of the [vATIS App Data folder](/docs/faq/#where-is-the-vatis-app-data), and the file name is the profile ID. See [Finding the Profile ID](/docs/client/profiles/#finding-the-profile-id).
+3. Locate the station under `stations` and add the `letterLink` property:
+
+   ```json
+   {
+       "identifier": "KLAX",
+       "letterLink": { "enabled": true, "offset": 13 }
+   }
+   ```
+
+4. Save the file and reopen the Profile.
+
+{: .note-title }
+> Note
+>
+> Only stations in the same vATIS app that you host are linked. For example, if you host both KATL_D_ATIS and KATL_A_ATIS, the two letters link, but if you host only KATL_A_ATIS and another controller hosts KATL_D_ATIS, the link does not apply. Another controller's ATIS is never followed.
+
+* **Offset**: How many letters the Arrival letter is ahead of the Departure letter, wrapping around the station's code range. When not set, half the code range is used (13 for A-Z), so A pairs with N.
+* **Either station of the pair**: If either station enables linking, it applies to both. If only one sets an `offset`, that one is used.
+* **On connect**: A station lines up with its partner before connecting.
+    * If the partner is already online, it keeps its letter and the connecting station moves to match.
+    * If the partner is offline, it is moved to match the connecting station.
+* **Combined stations**: Linking has no effect on a Combined station.
+* **Saving from the UI**: Saving the Profile from the vATIS user interface keeps the `letterLink` property.
+* **Removing the option**: Delete the `letterLink` property, or set `enabled` to `false`.
