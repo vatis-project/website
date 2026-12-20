@@ -73,7 +73,7 @@ A time range works like a callsign in an expression, so it can be combined with 
 | `0700z-1400z OR 2200z-2300z` | In either range |
 | `NOT 0700z-1400z` | Outside 0700Z to 1400Z |
 
-A message limited to certain hours, such as *Noise abatement procedures in effect* overnight, can use a time range alone. vATIS checks the time every 5 seconds, so a message can appear or disappear up to 5 seconds after the range starts or ends, and the ATIS is rebuilt when it does. The ATIS letter is not advanced by these changes.
+A message limited to certain hours, such as *Noise abatement procedures in effect* overnight, can use a time range alone. vATIS checks the time every 5 seconds, so a message can appear or disappear up to 5 seconds after the range starts or ends, and the ATIS is rebuilt when it does. The ATIS letter is advanced when it does, and the change is listed in the [notification](#notification-when-a-message-changes).
 
 ### Suggestions
 As you type, vATIS suggests `AND`, `OR` and `NOT` where they can go: `NOT` where a callsign is expected, and all three after a callsign or a closing parenthesis. The list appears as you type a word, after a space and after an opening parenthesis. Choose a suggestion with the arrow keys and press **Enter** or **Tab**, or double-click it. Typing anything else just closes the list, so your own text is never replaced.
@@ -229,9 +229,19 @@ Each row shows a different part of the condition language.
 | NO WINDSHEAR OR CUMULONIMBUS REPORTED | `NOT (windshear OR cloudtype INCLUDES CB)` | `NOT` in front of a group in parentheses |
 | LOW VISIBILITY PROCEDURES IN OPERATION | `ceiling < 200ft AND (rvr < 550m OR visibility < 100m)` | Parentheses to group `OR` before `AND` |
 
+## Notification When a Message Changes
+
+![ATIS Updated notification](/assets/images/ConditionalChangeNotification.png)
+
+When the conditional properties for a message change (e.g. a controller logs on or off, the weather changes, a time range starts or ends), vATIS advances the ATIS letter. If you are connected to the network, an **ATIS Updated** notification appears in the top right of the main window, listing every conditional that was added or removed under `Added:` and `Removed:` lines. Messages longer than 80 characters are truncated with `...`, and the notification clears itself after 10 seconds.
+
+A change you make by hand, such as turning a message off from the context menu, shows no notification. A new METAR does not advance the letter twice: the letter advances for the METAR in the usual way, and the notification still lists what the new weather added or removed.
+
+The notification can be turned off with the **Show notification for conditional message changes** setting in [User Settings](user-settings).
+
 ## When Conditions Are Checked
 * When a station is connected, the ATIS is rebuilt as soon as a new METAR arrives, or when a controller logging on or off changes which messages apply. vATIS only rebuilds when the set of included messages actually changes.
-* The ATIS letter is **not** advanced by these changes. It advances for a new METAR in the usual way, but a controller logging on or off will update the ATIS text under the same letter.
+* The ATIS letter is advanced when the set of included messages changes, and the change is listed in the [notification](#notification-when-a-message-changes). A new METAR advances the letter in the usual way, and its change is listed in the notification too.
 * The free-form text area in the main window lists the static messages that currently apply, so you can see what will be broadcast.
 * To force a conditional message into the ATIS without removing its condition, right-click the Airport Conditions or NOTAMs text box and use [Quick Overrides](static-messages#quick-overrides). The override lasts until vATIS is closed.
 * The [Sandbox](/docs/client/atis-configuration/sandbox) evaluates weather conditions against the METAR in its METAR field, and controller conditions against the current list of online controllers.
