@@ -20,6 +20,7 @@ You can use the following variables in the ATIS template. If you want to use the
 |`[WX]`<br/>`[FULL_WX_STRING]`|Inserts the weather elements in the standard order:<br/>`Surface Wind`, `Visibility`, `RVR`, `Present Weather`, `Clouds`, `Temperature` and `Dew Point` (joined as `TT/DD` in the text ATIS), `Altimeter`, `Recent Weather`, `Wind Shear`, `Runway Condition`, `Trend` |
 |`[METAR]`|The complete, raw METAR as received (e.g. `KSFO 031856Z 28012KT 10SM FEW015 18/11 A3002`), without a leading "METAR" keyword|
 |`[OBS_TIME]`<br/>`[OBSTIME]`<br/>`[TIME]`|The observation time of the METAR|
+|`[ATIS_TIME]`|The time the ATIS was issued or updated, which may differ from the observation time when the ATIS changes between METAR reports (see [ATIS Issue Time](formatting/atis-issue-time))|
 |`[WIND]`<br/>`[SURFACE_WIND]`|The reported surface wind|
 |`[RVR]`|The runway visual range (if available)|
 |`[VIS]`<br/>`[PREVAILING_VISIBILITY]`|The prevailing visibility|
