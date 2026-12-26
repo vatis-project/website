@@ -19,5 +19,5 @@ nav_order: 3
 8. A free-form textbox for [Airport Conditions](static-messages), such as active runways, approaches in use, etc. Click the **AIRPORT CONDITIONS** heading to manage static messages.
 9. A free-form textbox for [NOTAMs](static-messages). Click the **NOTAMS** heading to manage static messages.
 10. Opens the [Record ATIS](voice-record-atis) dialog if the ATIS station is configured for manual recorded ATIS.
-11. The [Presets](atis-configuration/presets) dropdown list.
+11. The [Presets](atis-configuration/presets) dropdown list, with a search field for filtering the presets.
 12. The Connect or Disconnect button is used to connect or disconnect the ATIS from the network.
