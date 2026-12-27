@@ -9,6 +9,18 @@ nav_order: 3.5
 
 The Runway Visual Range (RVR) element represents the RVR groups from the METAR report. To include this element in the Preset ATIS template, use the `[RVR]` variable.
 
+## Template
+The Template tab controls the wording used to state the runway visual range in the text and voice ATIS. Each template may contain the `{rvr}` variable, which is replaced with the runway visual range. Both templates default to `{rvr}`, which produces the default output.
+
+| Template | `{rvr}` expands to |
+|---|---|
+| Text | The RVR groups from the METAR, for example `R25L/1800V3000FT`. |
+| Voice | The spoken sentences defined on the Voice and Text tabs, for example "Runway two five left R-V-R one eight zero zero". |
+
+A template is applied only when the METAR reports an RVR group; when no RVR is reported the element remains empty. Stations that omit the RVR, or read a fixed phrase such as "FOR RVR CONTACT ATC", can therefore add their own wording for when the value is available, for example `VIS {rvr}` in the text template and `visibility {rvr}` in the voice template.
+
+![RVR Template](/assets/images/Formatting_RunwayVisualRange_Template.png)
+
 ## Voice
 The Voice tab sets how runway visual range is spoken in the voice ATIS.
 
@@ -34,6 +46,8 @@ Edit the phrases used to read RVR values. Use `{value}` for a single distance an
 
 ## Text
 The Text tab sets what is shown in the text ATIS.
+
+![RVR Text](/assets/images/Formatting_RunwayVisualRange_Text.png)
 
 **Tendencies**<br/>
 The text shown for each tendency code (N, U, D), independent of the spoken text on the Voice tab. By default the METAR code is shown.
