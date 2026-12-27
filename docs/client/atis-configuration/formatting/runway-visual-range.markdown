@@ -47,5 +47,7 @@ Edit the phrases used to read RVR values. Use `{value}` for a single distance an
 ## Text
 The Text tab sets what is shown in the text ATIS.
 
+![RVR Text](/assets/images/Formatting_RunwayVisualRange_Text.png)
+
 **Tendencies**<br/>
 The text shown for each tendency code (N, U, D), independent of the spoken text on the Voice tab. By default the METAR code is shown.
