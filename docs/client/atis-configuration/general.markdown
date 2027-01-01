@@ -59,12 +59,23 @@ By default, vATIS downloads METAR reports from the VATSIM METAR service. Some ai
    }
    ```
 
-4. Save the file and reopen the Profile.
+4. Optionally, add the `metarPollingIntervalSeconds` property to the same station to control how often vATIS polls the custom source:
+
+   ```json
+   {
+       "identifier": "KLAX",
+       "customMetarUrl": "https://example.com/metar/{icao}",
+       "metarPollingIntervalSeconds": 60
+   }
+   ```
+
+5. Save the file and reopen the Profile.
 
 * **`{icao}` placeholder**: Replaced with the station's airport identifier (e.g., `KLAX`). The placeholder is optional if your URL is fixed.
 * **Response format**: The URL must return plain text containing a METAR or SPECI report whose airport identifier matches the station. If the response contains multiple lines, the first matching report is used.
+* **Polling interval**: By default, vATIS polls the custom source every 5 minutes (300 seconds), the same as the default VATSIM source. Set `metarPollingIntervalSeconds` to a positive number of seconds to poll the station's feed faster, which is useful for feeds that update more often than every 5 minutes. A value of zero or less uses the default interval. The interval applies only to stations with a `customMetarUrl`; stations on the default VATSIM source always poll at the fixed 5-minute interval.
 * **Fallback**: If the custom source fails or returns no matching METAR, vATIS falls back to the default VATSIM METAR source.
-* **Removing the override**: Delete the `customMetarUrl` property, or set it to `null` or an empty string.
+* **Removing the override**: Delete the `customMetarUrl` property, or set it to `null` or an empty string. The `metarPollingIntervalSeconds` property is ignored once the custom URL is removed.
 
 ## Alternating Voices
 
