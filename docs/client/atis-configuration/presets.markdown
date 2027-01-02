@@ -11,6 +11,10 @@ nav_order: 2
 
 The Presets tab allows you to manage your presets by adding, copying, renaming, or deleting them. The text box below the dropdown list is where you can customize the ATIS template. When an ATIS is generated, the variables will be replaced with actual data. If the ATIS station is configured to use Text to Speech, the template text will be synthesized and transmitted.
 
+![Preset search](/assets/images/AtisPresetSearch.png)
+
+The drop-down on the main window has a search field that filters the presets as you type. Matching terms are separated by spaces and the matched text is highlighted in each row. Select a match to set the station's preset. The cross in the search field clears it.
+
 You can use the following variables in the ATIS template. If you want to use the voice translated text instead of the raw text value in the text ATIS, you can optionally suffix the variable name with `:VOX` (e.g., `[WX:VOX]`). A variable can also be written with a dollar sign instead of square brackets (e.g., `$WX` or `$WX:VOX`).
 
 |Variable|Definition|
