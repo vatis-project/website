@@ -31,6 +31,9 @@ If this option is selected, the altitude (height) of the cloud layer will be con
 ### Display cloud height in feet
 METAR cloud heights are in hundreds of feet, so `FEW010` is 1000 feet. If this option is enabled, the text ATIS shows the height in feet instead. For example, FEW010 will be displayed as FEW1000. This option has no effect when the altitude is converted to metric.
 
+### Layer separator
+The separator placed between cloud layers in the text ATIS. **Default (Space)** keeps the layers on one line separated by a space, **Line break** puts each layer on its own line, and **Custom** shows a box for any other separator. The voice ATIS always joins the layers with a comma and is not affected.
+
 ### Undetermined height (///)
 The text used when the height of a cloud layer or the vertical visibility is not reported (`///`). Set the voice and text values separately for a **cloud layer** and for **vertical visibility**. The text replaces `{altitude}` in the Cloud Types.
 

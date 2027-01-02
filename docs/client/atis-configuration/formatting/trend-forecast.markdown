@@ -26,5 +26,20 @@ Under **Template**, set the text and voice templates that wrap the trend forecas
 
 `{Trend}` is replaced by the trend forecast (e.g. NOSIG). The template is only applied when the METAR has a trend forecast, so it does not wrap the **Not Available** text.
 
+## Section formats
+
+The wind, visibility, present weather and cloud formats of the trend groups can be customised. TEMPO and BECMG groups share these formats: the settings apply to both kinds of trend group, so one edit changes how every trend group is rendered.
+
+The Trend Forecast settings have a tab per section:
+
+* **Wind**: the wind line of the trend group, for example `270/16KT MAX 27`.
+* **Visibility**: the visibility line of the trend group.
+* **Present Weather**: the weather line of the trend group.
+* **Clouds**: the cloud layers, with their own type and unit formats and the layer separator dropdown.
+
+Each tab starts as a copy of the prevailing format for that section. Editing any value makes the trend groups use their own format for that section instead of the prevailing one; setting the values back to the prevailing ones drops the custom format again and the section follows the prevailing format.
+
+![Trend Forecast Wind](/assets/images/Formatting_TrendForecast_Wind.png)
+![Trend Forecast Clouds](/assets/images/Formatting_TrendForecast_Clouds.png)
 
 ![Trend Forecast](/assets/images/Formatting_TrendForecast.png)
